@@ -1,0 +1,8 @@
+node_modules
+dist
+data
+logs
+.env
+.git
+eval
+test_questions_all.md

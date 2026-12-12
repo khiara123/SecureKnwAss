@@ -1,0 +1,22 @@
+services:
+  knowledge-assistant:
+    build: .
+    ports:
+      - "${PORT:-3001}:${PORT:-3001}"
+    env_file:
+      - .env
+    environment:
+      - DOCS_DIR=sample_docs
+      - DATA_DIR=/app/data
+      - LOGS_DIR=/app/logs
+      - KEYS_FILE=/app/data/keys.json
+      - INDEX_CACHE=/app/data/index.json
+      - AUDIT_LOG=/app/logs/audit.jsonl
+      - CHUNK_MODE=subsection
+    volumes:
+      - ska_data:/app/data
+      - ska_logs:/app/logs
+
+volumes:
+  ska_data:
+  ska_logs:
